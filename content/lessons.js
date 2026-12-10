@@ -1,0 +1,58 @@
+/* Edit classroom content here. Map edges index the two displayed sets from zero. */
+window.BLOCKBOUND = {
+    groupMembers: [],
+    course: 'Discrete Structures',
+    credits: 'An original voxel adventure for the Functions & Relations classroom report.',
+    lessons: []
+};
+(() => {
+    const map = (left, right, edges, options = {}) => ({ type: 'map', left, right, edges, ...options });
+    const steps = (items) => ({ type: 'steps', items });
+    const slide = (title, body, visual, reveal, notes) => ({ title, body, visual, reveal, notes });
+    const chapter = (title, topic, slides) => ({ title, topic, slides });
+    const xy = map(['1', '2', '3'], ['1', '2', '3'], [[0, 1], [1, 2], [2, 1]]);
+    const property = (title, body, edges, reveal, notes) => slide(title, body, map(['1', '2', '3'], ['1', '2', '3'], edges, { self: true }), reveal, notes);
+    BLOCKBOUND.lessons = [
+        chapter('Introduction to relations', 'Pairs & products', [
+            slide('A connection has an order', 'An ordered pair (a, b) records a source first and a destination second. Reversing the entries generally changes its meaning.', map(['Ivo', 'Mira'], ['Mill', 'Forge'], [[0, 0], [0, 1], [1, 1]], { labels: ['TRAVELLER', 'DESTINATION'] }), '(Ivo, Forge) means Ivo visits the forge. It does not assert that the forge visits Ivo.', 'Ask the audience to read one arrow as a sentence. One traveller can visit several places.'),
+            slide('All possible pairs', 'The Cartesian product A × B contains every ordered pair (a, b) with a ∈ A and b ∈ B.', steps(['A = {1, 2}    B = {p, q}', 'A × B = {(1,p), (1,q), (2,p), (2,q)}', '|A × B| = 2 × 2 = 4']), 'For finite sets, |A × B| = |A| · |B|. Do not confuse A × B with B × A.', 'Build the pairs one first coordinate at a time.'),
+            slide('Choose the connections', 'A relation R from A to B is any subset of A × B. Write a R b exactly when (a, b) ∈ R.', map(['1', '2'], ['p', 'q'], [[0, 0], [0, 1]], { rep: 'Pairs' }), 'R = {(1,p), (1,q)} is a relation even though 2 has no partner. Both ∅ and A × B are also relations.', 'Contrast all possible bridges with the bridges actually built.')
+        ]),
+        chapter('Representations of relations', 'Five views, one relation', [
+            slide('One relation, five views', 'A list, mapping diagram, table, coordinate graph, and binary matrix can encode exactly the same ordered pairs.', { ...xy, views: true }, 'Switch views and follow (1,2). It is one arrow, one table row, one plotted point, or a 1 in row 1, column 2.', 'Use the tabs to show all five views. For the matrix, read source rows and destination columns. A graph of ordered pairs is not a connected line.'),
+            slide('Read a relation matrix', 'Choose an ordering of both sets. Entry Mᵢⱼ is 1 if the i-th source relates to the j-th destination, and 0 otherwise.', { ...xy, rep: 'Matrix', views: true }, 'Row 2 is [0, 0, 1]: the only pair starting with 2 is (2,3). Column 1 is all zero.', 'A matrix need not be square when its source and target sets differ.')
+        ]),
+        chapter('Domain, codomain & range', 'Sources and destinations', [
+            slide('Available versus reached', 'For a function f: A → B, A is the domain, B is the codomain, and the range f(A) consists of outputs actually reached.', map(['Ivo', 'Mira', 'Pax'], ['Mill', 'Forge', 'Port'], [[0, 1], [1, 0], [2, 1]], { labels: ['DOMAIN A', 'CODOMAIN B'] }), 'Range = {Mill, Forge}. Port still belongs to the codomain, even though no arrow reaches it.', 'Click each traveller. Distinguish inputs, allowed outputs, and observed outputs.'),
+            slide('The domain of a relation', 'For a general relation R ⊆ A × B, its domain of occurrence is the set of first coordinates that actually appear. It can be smaller than the source set A.', map(['1', '2', '3'], ['x', 'y', 'z'], [[0, 0], [0, 1], [2, 1]]), 'Source A = {1,2,3}; dom(R) = {1,3}; codomain B = {x,y,z}; range(R) = {x,y}.', 'Some texts use domain to mean the declared source. State the convention explicitly. For a total function, these notions of domain coincide.')
+        ]),
+        chapter('Properties of relations', 'Rules on a single set', [
+            property('Reflexive & irreflexive', 'Reflexive: every a satisfies a R a. Irreflexive: no a satisfies a R a. These are not exhaustive alternatives.', [[0, 0], [1, 1], [2, 2], [0, 1]], 'All three diagonal pairs are present, so this relation is reflexive. A relation with some but not all loops is neither.', 'Use the two columns as two copies of the same set. A loop is a pair whose two coordinates match.'),
+            property('Symmetric', 'A relation is symmetric if a R b always implies b R a. Every connection between distinct elements has a return connection.', [[0, 1], [1, 0], [1, 2], [2, 1]], 'Both (1,2) and (2,1) appear; the same is true for 2 and 3. No self-loops are required.', 'Friendship, if defined mutually, is symmetric. Do not infer transitivity from symmetry.'),
+            property('Antisymmetric & asymmetric', 'Antisymmetric: if a R b and b R a, then a = b. Asymmetric: if a R b, then b R a is false.', [[0, 0], [1, 1], [2, 2], [0, 1], [1, 2], [0, 2]], 'The displayed ≤ relation is antisymmetric but not asymmetric: self-loops are allowed by antisymmetry. Strict < is asymmetric.', 'Antisymmetric is not the negation of symmetric. The identity relation has both properties. Asymmetry implies irreflexivity.'),
+            property('Transitive', 'Whenever a R b and b R c, transitivity requires a R c. Every two-edge chain needs its shortcut.', [[0, 1], [1, 2], [0, 2]], 'The chain (1,2), (2,3) requires (1,3). Removing that shortcut makes this example nontransitive.', 'The implication applies to every triple, including triples with repeated elements. A relation without composable pairs is vacuously transitive.'),
+            slide('Equivalence or partial order?', 'Equivalence relations group elements by sameness. Partial orders compare elements without requiring every pair to be comparable.', steps(['Equivalence = reflexive + symmetric + transitive', 'Example: a ≡ b (mod 2) on ℤ', 'Partial order = reflexive + antisymmetric + transitive', 'Example: ⊆ on the subsets of {1,2}']), 'Equal parity partitions the integers into even and odd classes. Under inclusion, {1} and {2} are incomparable.', 'Contrast equal rank with ordering by inclusion. A partial order need not be total.')
+        ]),
+        chapter('Introduction to functions', 'Exactly one output', [
+            slide('Every input, one output', 'A function f: A → B is a relation assigning every a ∈ A exactly one b ∈ B. We write f(a) = b.', map(['1', '2', '3'], ['p', 'q'], [[0, 0], [1, 1], [2, 1]]), 'This is a function: 2 and 3 may share q. Count outgoing arrows per input, not incoming arrows per output.', 'Separate existence (at least one) and uniqueness (at most one). Every function is a relation, but not conversely.'),
+            slide('When a mapping fails', 'A missing output violates existence. Two distinct outputs for the same input violate uniqueness.', map(['1', '2', '3'], ['p', 'q'], [[0, 0], [0, 1], [2, 1]]), 'Input 1 has two outputs; input 2 has none. Either defect is enough to disqualify this mapping as a function on A.', 'Ask which arrow to remove and which to add to repair the mapping.')
+        ]),
+        chapter('Types of functions', 'Distinct, covered, paired', [
+            slide('Injective: no collisions', 'A function is one-to-one if f(a) = f(b) implies a = b. Distinct inputs have distinct outputs.', map(['1', '2'], ['p', 'q', 'r'], [[0, 0], [1, 2]]), 'This function is injective but not onto: q is unused.', 'Injectivity does not require every codomain element to be reached.'),
+            slide('Surjective: no gaps', 'A function f: A → B is onto if every element of B has at least one preimage in A.', map(['1', '2', '3'], ['p', 'q'], [[0, 0], [1, 1], [2, 1]]), 'The range equals the codomain. This is both onto and many-to-one, because 2 and 3 share q.', 'Onto is relative to the declared codomain. Enlarging it can change surjectivity.'),
+            slide('Bijective: a perfect pairing', 'A bijection is both injective and surjective. Each element in the codomain is reached exactly once.', map(['1', '2', '3'], ['p', 'q', 'r'], [[0, 2], [1, 0], [2, 1]]), 'Reversing every arrow gives a function from B to A: each output has a unique preimage.', 'For finite sets of equal size, injective, surjective and bijective coincide for total functions.'),
+            slide('Constant and identity functions', 'A constant function sends all inputs to one fixed value. The identity on A sends every a to itself.', steps(['Constant: c: {1,2,3} → {p,q}, c(x) = p', 'All three inputs share p; q is unused.', 'Identity: id: {1,2,3} → {1,2,3}, id(x) = x', 'Its pairs are (1,1), (2,2), (3,3).']), 'The identity is always bijective. The displayed constant function is many-to-one. Many-to-one is allowed; one-to-many is not.', 'A constant function with a singleton codomain is surjective. A singleton domain is a special case for injectivity.')
+        ]),
+        chapter('Evaluating functions', 'The function machine', [
+            slide('Send 4 through the machine', 'Function notation names the input. To evaluate f(4), replace every occurrence of x in the rule with 4.', { ...steps(['Input: 4    Rule: f(x) = 2x + 3', 'Substitute: f(4) = 2(4) + 3', 'Multiply: 8 + 3', 'Output: f(4) = 11']), machine: [4, 4, 8, 11] }, 'f(4) is the value of f at 4, not f times 4. The corresponding ordered pair is (4,11).', 'Advance the machine one step at a time. Ask the audience to predict the output before the final step.'),
+            slide('Keep the input together', 'Parentheses matter when a negative value is substituted into a power.', steps(['g(x) = x² − 2x    Input: −3', 'g(−3) = (−3)² − 2(−3)', 'g(−3) = 9 + 6', 'Output: 15']), 'The square applies to the entire input −3. The product −2 · (−3) is positive.', 'Compare (−3)² with −3² to explain the difference.')
+        ]),
+        chapter('Composition & inverses', 'Chain and reverse', [
+            slide('Compose from right to left', 'In (g ∘ f)(x) = g(f(x)), apply f first. Its outputs must be valid inputs to g.', steps(['f(x) = 2x + 3    g(x) = x²    (on ℝ)', 'Start with x = 1', 'First: f(1) = 5', 'Then: g(5) = 25', 'Reverse order: f(g(1)) = f(1) = 5']), 'Composition is generally not commutative: here (g ∘ f)(1) = 25 but (f ∘ g)(1) = 5.', 'When f: A → B and g: B → C, their composition maps A → C.'),
+            slide('Undo the journey', 'A two-sided inverse f⁻¹: B → A exists exactly when f: A → B is bijective.', steps(['f: ℝ → ℝ, f(x) = 2x + 3', 'Write y = 2x + 3', 'Solve: x = (y − 3) / 2', 'Inverse: f⁻¹(y) = (y − 3) / 2', 'Check: f⁻¹(11) = 4 and f(4) = 11']), 'For every a ∈ A and b ∈ B, f⁻¹(f(a)) = a and f(f⁻¹(b)) = b. An inverse function is not a reciprocal.', 'An injection has an inverse on its image, but an inverse over the entire stated codomain requires surjectivity too.')
+        ]),
+        chapter('Lesson summary', 'Ready for the crossing', [
+            slide('Read the world’s rules', 'Trace a connection, test its rule, then predict what happens. These are the tools for the journey ahead.', steps(['Relation: selected ordered pairs in A × B.', 'Function: exactly one output for every input.', 'Injective: no collisions. Surjective: full coverage.', 'Bijective: both conditions, so every arrow can be reversed.', 'Compose inside out. Evaluate by substitution.']), 'In the adventure, a wrong choice has a visible consequence, but every checkpoint can be retried.', 'Pause here for questions. Enter the adventure only when the audience is ready.')
+        ])
+    ];
+})();
